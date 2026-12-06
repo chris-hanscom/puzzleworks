@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "puzzleworks"
-version = "0.1.2"
+version = "0.1.3"
 description = "Generate printable and interactive puzzles with Python."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -60,7 +60,7 @@ In a Shaped Criss-Cross, each answer ends with the next answer's first letter, i
 
 ## Settings
 
-Use `defaults(name)` to see every setting for a generator. The returned dictionary is a fresh copy. Pass a partial settings dictionary, keyword overrides, or both. A keyword override takes precedence over the same option in the dictionary.
+Use `defaults(name)` to see the settings a generator starts with, or jump to the [settings reference](#settings-reference) below. Pass just the options you want to change. A keyword override takes precedence over the same option in the `settings` dictionary.
 
 ```python
 from pprint import pprint
@@ -80,32 +80,40 @@ generate(
 )
 ```
 
-- Use `output_dir`, `output_basename`, `output_type`, and `dpi` across generators. DPI applies to print output. Files go into `./puzzles/` by default. Set `save_to_desktop=True` to use your Desktop. An explicit `output_dir` takes precedence.
-- The original per-generator setting names are available, including grouped settings in Compound Path. Compound Path also accepts shared options like `output_basename` at the top level. For nested overrides, passing `{"grid": {"rows": 5}}` keeps the other grid settings at their defaults.
-- To reproduce a randomized puzzle, set its seed using the setting shown in the reference below.
+### Settings shared by all generators
+
+| Setting | Default | What it controls |
+| --- | --- | --- |
+| `output_type` | [Varies by puzzle](#generators) | Output format. The generator table lists the supported choices. |
+| `output_basename` | Varies by puzzle | Base name used for generated files. See the puzzle's settings table for its default. |
+| `output_dir` | `None` | Files go to `./puzzles/` unless you choose a directory or enable `save_to_desktop`. |
+| `save_to_desktop` | `False` | Set to `True` to save to your Desktop when `output_dir` is `None`. |
+| `dpi` | `300` | Resolution used for print output. |
+
+Check each generator's table for its seed setting and other options. Compound Path accepts the shared settings as top-level overrides and also exposes nested settings groups.
 
 ## Generators
 
 Pass the listed inputs to `generate()` in order after the puzzle name. Select a puzzle name to jump to its settings. Call `puzzles()` to get the names and formats in Python.
 
-| Puzzle name | Inputs | Output formats |
-| --- | --- | --- |
-| [`center-stage`](#center-stage) | Across word list, down word list, center word | PNG |
-| [`cipher`](#cipher) | Phrase | HTML, PNG, PDF |
-| [`compound-path`](#compound-path) | List of comma-separated paths. Add `*` after a word to hide it in the puzzle. | PNG |
-| [`criss-cross`](#criss-cross) | List of `(word, clue)` pairs | PNG, PDF, HTML |
-| [`criss-cross-shape`](#criss-cross-shape) | List of `(word, clue)` pairs forming a closed chain | PNG, PDF |
-| [`crossword`](#crossword) | Word list configured through `wordlist_path` | PNG, PDF |
-| [`jumble`](#jumble) | Comma-separated words, solution phrase | HTML, PNG |
-| [`masyu`](#masyu) | None | PNG |
-| [`maze-letter`](#maze-letter) | Phrase | HTML, PNG, PDF |
-| [`maze-perfect`](#maze-perfect) | None | HTML, PNG |
-| [`regions`](#regions) | None | PNG, PDF |
-| [`single-word-search`](#single-word-search) | Word to find | PNG |
-| [`stacked-puzzle`](#stacked-puzzle) | Comma-separated words, target phrase | PNG, PDF |
-| [`word-find`](#word-find) | Comma-separated words | HTML, PNG, PDF |
-| [`word-ladder`](#word-ladder) | A list or comma-separated sequence of words differing by one letter at each step | HTML, PNG, or both |
-| [`word-spiral`](#word-spiral) | Inward `(word, clue)` pairs, outward `(word, clue)` pairs. Their concatenated answers must read in opposite directions. | PNG, PDF |
+| Puzzle name | Inputs | Supported formats | Default format |
+| --- | --- | --- | --- |
+| [`center-stage`](#center-stage) | Across word list, down word list, center word | PNG | `png` |
+| [`cipher`](#cipher) | Phrase | HTML, PNG, PDF | `html` |
+| [`compound-path`](#compound-path) | List of comma-separated paths. Add `*` after a word to hide it in the puzzle. | PNG | `png` |
+| [`criss-cross`](#criss-cross) | List of `(word, clue)` pairs | PNG, PDF, HTML | `png` |
+| [`criss-cross-shape`](#criss-cross-shape) | List of `(word, clue)` pairs forming a closed chain | PNG, PDF | `png` |
+| [`crossword`](#crossword) | Word list configured through `wordlist_path` | PNG, PDF | `png` |
+| [`jumble`](#jumble) | Comma-separated words, solution phrase | HTML, PNG | `html` |
+| [`masyu`](#masyu) | None | PNG | `png` |
+| [`maze-letter`](#maze-letter) | Phrase | HTML, PNG, PDF | `html` |
+| [`maze-perfect`](#maze-perfect) | None | HTML, PNG | `html` |
+| [`regions`](#regions) | None | PNG, PDF | `png` |
+| [`single-word-search`](#single-word-search) | Word to find | PNG | `png` |
+| [`stacked-puzzle`](#stacked-puzzle) | Comma-separated words, target phrase | PNG, PDF | `png` |
+| [`word-find`](#word-find) | Comma-separated words | HTML, PNG, PDF | `html` |
+| [`word-ladder`](#word-ladder) | A list or comma-separated sequence of words differing by one letter at each step | HTML, PNG, or both | `html` |
+| [`word-spiral`](#word-spiral) | Inward `(word, clue)` pairs, outward `(word, clue)` pairs. Their concatenated answers must read in opposite directions. | PNG, PDF | `png` |
 
 ## Settings reference
 
