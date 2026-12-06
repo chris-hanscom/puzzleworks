@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "puzzleworks"
-version = "0.1.0"
+version = "0.1.1"
 description = "Generate printable and interactive puzzles with Python."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,3 +23,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 puzzleworks = ["masks/*.png"]
+
+[project.urls]
+Repository = "https://github.com/chris-hanscom/puzzleworks"
+Issues = "https://github.com/chris-hanscom/puzzleworks/issues"

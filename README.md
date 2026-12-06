@@ -1,6 +1,6 @@
 # PuzzleWorks
 
-PuzzleWorks generates printable and interactive puzzles from Python. It includes 16 generators with a shared interface and a built-in heart mask for Perfect Maze and Shaped Criss-Cross.
+Create printable and interactive mazes, crosswords, word searches, and more. PuzzleWorks includes 16 generators with a shared Python API and PNG, PDF, and HTML output.
 
 ## Install
 
