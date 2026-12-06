@@ -26,8 +26,8 @@ _PUZZLES = {
     "crossword": _Puzzle("crossword", "generate_crossword", ("png", "pdf"), False),
     "jumble": _Puzzle("jumble", "generate_jumble", ("html", "png")),
     "masyu": _Puzzle("masyu", "generate_masyu", ("png",)),
+    "maze": _Puzzle("maze_perfect", "create_maze", ("html", "png"), False),
     "maze-letter": _Puzzle("maze_letter", "generate", ("html", "png", "pdf")),
-    "maze-perfect": _Puzzle("maze_perfect", "create_maze", ("html", "png"), False),
     "regions": _Puzzle("regions", "main", ("png", "pdf"), False),
     "single-word-search": _Puzzle("single_word_search", "main", ("png",), False),
     "stacked-puzzle": _Puzzle("stacked_puzzle", "generate", ("png", "pdf")),
@@ -47,7 +47,7 @@ _COMPOUND_ALIASES = {
 }
 _ALIASES = {
     "masyu": {"seed": "random_seed"},
-    "maze-perfect": {"cell_size": "cell_px"},
+    "maze": {"cell_size": "cell_px"},
     "word-ladder": {"title_text": "title", "key_title_text": "key_title"},
 }
 
@@ -59,6 +59,8 @@ def puzzles() -> dict[str, tuple[str, ...]]:
 
 def _resolve(name):
     canonical = name.strip().lower().replace("_", "-")
+    if canonical == "maze-perfect":
+        canonical = "maze"
     if canonical not in _PUZZLES:
         raise ValueError(f"Unknown puzzle {name!r}. Choose from {', '.join(_PUZZLES)}.")
     puzzle = _PUZZLES[canonical]
@@ -131,11 +133,11 @@ def generate(name: str, *inputs, settings: Mapping | None = None, **overrides) -
             else:
                 entry(*inputs)
 
-    if name in {"maze-perfect", "criss-cross-shape"}:
+    if name in {"maze", "criss-cross-shape"}:
         shape = options["shape"].strip().lower()
         if shape == "heart":
             options["shape"] = "mask"
-            if name == "maze-perfect":
+            if name == "maze":
                 options["mask_preserve_aspect"] = True
             heart = resources.files(__name__).joinpath("masks", "heart.png")
             with resources.as_file(heart) as path:
