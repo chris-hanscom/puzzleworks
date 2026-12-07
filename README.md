@@ -16,6 +16,55 @@ To install from a checkout, run this command from the directory containing `pypr
 python -m pip install .
 ```
 
+## Puzzle examples
+
+Select an image to view it full size or choose a puzzle name to see its settings.
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="screenshots/maze.webp"><img src="screenshots/maze.webp" width="216" alt="Solved maze in the shape of the contiguous United States"></a><br>
+      <a href="#maze">Maze</a>
+    </td>
+    <td align="center">
+      <a href="screenshots/word-find.webp"><img src="screenshots/word-find.webp" width="180" alt="Word search answer key with words circled horizontally, vertically, and diagonally"></a><br>
+      <a href="#word-find">Word Find</a>
+    </td>
+    <td align="center">
+      <a href="screenshots/masyu.webp"><img src="screenshots/masyu.webp" width="180" alt="Masyu answer key showing a closed loop through black and white circles"></a><br>
+      <a href="#masyu">Masyu</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="screenshots/center-stage.webp"><img src="screenshots/center-stage.webp" width="216" alt="Center Stage word puzzle with a shaded three-by-three center"></a><br>
+      <a href="#center-stage">Center Stage</a>
+    </td>
+    <td align="center">
+      <a href="screenshots/region-numbers.webp"><img src="screenshots/region-numbers.webp" width="180" alt="Numbered logic grid with several regions shaded"></a><br>
+      <a href="#regions">Regions</a>
+    </td>
+    <td align="center">
+      <a href="screenshots/word-spiral.webp"><img src="screenshots/word-spiral.webp" width="180" alt="Numbered blank word spiral"></a><br>
+      <a href="#word-spiral">Word Spiral</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="screenshots/cipher.webp"><img src="screenshots/cipher.webp" width="216" alt="HTML cryptogram with encoded letters, answer boxes, and solution controls"></a><br>
+      <a href="#cipher">Cipher</a>
+    </td>
+    <td align="center">
+      <a href="screenshots/path-phrase.webp"><img src="screenshots/path-phrase.webp" width="216" alt="HTML letter maze with marked endpoints and phrase boxes beneath the grid"></a><br>
+      <a href="#maze-letter">Maze Letter (Path Phrase)</a>
+    </td>
+    <td align="center">
+      <a href="screenshots/ladder.webp"><img src="screenshots/ladder.webp" width="94" alt="HTML word ladder from CREAM to BLEND with empty intermediate rows"></a><br>
+      <a href="#word-ladder">Word Ladder</a>
+    </td>
+  </tr>
+</table>
+
 ## Create a puzzle
 
 ```python
